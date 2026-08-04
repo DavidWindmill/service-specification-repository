@@ -1,0 +1,26 @@
+oasp4ha: 2.0.0
+context:
+  id: monitor
+  api: ../OAS/monitor.yml
+  author: SPILab
+alternatives:
+  monitor-1:
+    mode: CPU
+    minimum_hw_req:
+      cpu: 2000000000
+      ram: 1
+    behaviour:
+      requests:
+        number_request: 30
+        maximum_request_size: 65536
+      execution_time: 5
+      availability: 24
+      reliability: 0.1
+      instances: 1
+      mandatory: true
+      cost: 0.1
+      response_time_ms: 250
+    source:
+      repository: https://github.com/GITHUB_OWNER/monitor-manager-service.git
+      local_path: ../../monitor-manager-service
+      dockerfile: Dockerfile

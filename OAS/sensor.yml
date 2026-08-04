@@ -1,0 +1,48 @@
+openapi: 3.1.0
+info:
+  title: Generic sensor service
+  version: 2.0.0
+  x-req:
+    $ref: ../REQ/sensor.yml
+paths:
+  /health:
+    get:
+      summary: Return sensor health and activation state
+      responses:
+        '200': {description: Sensor available}
+        '503': {description: Sensor unavailable}
+  /metrics:
+    get:
+      summary: Return normalized operational metrics
+      responses:
+        '200': {description: Current metrics}
+  /emit:
+    post:
+      summary: Generate and send one reading to the aggregator
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                force_anomaly: {type: boolean, default: false}
+                anomaly_direction: {type: string, enum: [high, low]}
+      responses:
+        '200': {description: Reading sent}
+        '409': {description: Sensor disabled}
+        '503': {description: Reading could not be sent}
+  /admin/state:
+    post:
+      summary: Enable or disable this sensor alternative
+      responses:
+        '200': {description: State updated}
+  /admin/simulate:
+    post:
+      summary: Inject a temporary QoS or availability degradation
+      responses:
+        '200': {description: Simulation updated}
+  /admin/relaunch:
+    post:
+      summary: Restore the normal simulated state
+      responses:
+        '200': {description: Service relaunched}

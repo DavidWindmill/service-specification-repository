@@ -1,0 +1,92 @@
+oasp4ha: 2.0.0
+context:
+  id: search
+  api: ../OAS/search.yml
+  author: SPILab
+alternatives:
+  binarysearch-1:
+    mode: CPU
+    minimum_hw_req:
+      cpu: 25000000000
+      ram: 16
+    behaviour:
+      requests:
+        number_request: 17
+        maximum_request_size: 441176
+      execution_time: 1547
+      availability: 24
+      reliability: 0.15
+      instances: 1
+      mandatory: false
+      cost: 0.6
+      response_time_ms: 250
+    source:
+      repository: https://github.com/GITHUB_OWNER/classical-anomaly-detector-service.git
+      local_path: ../../classical-anomaly-detector-service
+      dockerfile: Dockerfile
+  groveralg-1:
+    mode: QPU
+    minimum_hw_req:
+      cpu: 3200000000
+      ram: 4
+      qubits: 10
+    behaviour:
+      requests:
+        number_request: 8
+        maximum_request_size: 390625
+      execution_time: 1.3
+      availability: 24
+      reliability: 0.12
+      instances: 1
+      shots: 4000
+      depth: 64
+      mandatory: false
+      cost: 1.0
+      response_time_ms: 300
+    source:
+      repository: https://github.com/GITHUB_OWNER/quantum-anomaly-detector-service.git
+      local_path: ../../quantum-anomaly-detector-service
+      dockerfile: Dockerfile
+  groveralg-economy:
+    mode: QPU
+    minimum_hw_req:
+      cpu: 3200000000
+      ram: 4
+      qubits: 10
+    behaviour:
+      requests:
+        number_request: 8
+        maximum_request_size: 390625
+      execution_time: 1.4
+      availability: 24
+      reliability: 0.13
+      instances: 1
+      shots: 2000
+      depth: 48
+      mandatory: false
+      cost: 0.55
+      response_time_ms: 320
+    source:
+      repository: https://github.com/GITHUB_OWNER/quantum-anomaly-detector-service.git
+      local_path: ../../quantum-anomaly-detector-service
+      dockerfile: Dockerfile
+  binarysearch-fast:
+    mode: CPU
+    minimum_hw_req:
+      cpu: 25000000000
+      ram: 16
+    behaviour:
+      requests:
+        number_request: 17
+        maximum_request_size: 441176
+      execution_time: 650
+      availability: 24
+      reliability: 0.12
+      instances: 1
+      mandatory: false
+      cost: 0.75
+      response_time_ms: 140
+    source:
+      repository: https://github.com/GITHUB_OWNER/classical-anomaly-detector-service.git
+      local_path: ../../classical-anomaly-detector-service
+      dockerfile: Dockerfile

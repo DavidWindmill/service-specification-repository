@@ -1,0 +1,44 @@
+openapi: 3.1.0
+info:
+  title: Data aggregator service
+  version: 2.0.0
+  x-req:
+    $ref: ../REQ/aggregator.yml
+paths:
+  /health:
+    get:
+      summary: Return aggregator health and active detector
+      responses:
+        '200': {description: Aggregator available}
+        '503': {description: Aggregator unavailable}
+  /metrics:
+    get:
+      summary: Return normalized operational metrics
+      responses:
+        '200': {description: Current metrics}
+  /readings:
+    post:
+      summary: Receive a sensor reading and process a complete batch when ready
+      responses:
+        '200': {description: Reading buffered or batch processed}
+        '503': {description: Active detector could not process the batch}
+  /status:
+    get:
+      summary: Return buffer, batch counter and active detector state
+      responses:
+        '200': {description: Current state}
+  /admin/detector:
+    post:
+      summary: Change the detector used for subsequent batches
+      responses:
+        '200': {description: Detector updated}
+  /admin/simulate:
+    post:
+      summary: Inject a temporary QoS or availability degradation
+      responses:
+        '200': {description: Simulation updated}
+  /admin/relaunch:
+    post:
+      summary: Restore the normal simulated state
+      responses:
+        '200': {description: Service relaunched}

@@ -1,0 +1,26 @@
+oasp4ha: 2.0.0
+context:
+  id: aggregator
+  api: ../OAS/aggregator.yml
+  author: SPILab
+alternatives:
+  aggregator-1:
+    mode: CPU
+    minimum_hw_req:
+      cpu: 4900000000
+      ram: 6
+    behaviour:
+      requests:
+        number_request: 63
+        maximum_request_size: 155423
+      execution_time: 50
+      availability: 24
+      reliability: 0.16
+      instances: 1
+      mandatory: true
+      cost: 0.3
+      response_time_ms: 300
+    source:
+      repository: https://github.com/GITHUB_OWNER/data-aggregator-service.git
+      local_path: ../../data-aggregator-service
+      dockerfile: Dockerfile

@@ -1,0 +1,66 @@
+oasp4ha: 2.0.0
+context:
+  id: sensor
+  api: ../OAS/sensor.yml
+  author: SPILab
+alternatives:
+  sensor-1:
+    mode: CPU
+    minimum_hw_req:
+      cpu: 3700000000
+      ram: 2
+    behaviour:
+      requests:
+        number_request: 95
+        maximum_request_size: 39474
+      execution_time: 15
+      availability: 24
+      reliability: 0.2
+      instances: 1
+      mandatory: true
+      cost: 0.1
+      response_time_ms: 180
+    source:
+      repository: https://github.com/GITHUB_OWNER/sensor-service.git
+      local_path: ../../sensor-service
+      dockerfile: Dockerfile
+  sensor-2:
+    mode: CPU
+    minimum_hw_req:
+      cpu: 3900000000
+      ram: 4
+    behaviour:
+      requests:
+        number_request: 150
+        maximum_request_size: 44444
+      execution_time: 10
+      availability: 24
+      reliability: 0.14
+      instances: 1
+      mandatory: true
+      cost: 0.12
+      response_time_ms: 160
+    source:
+      repository: https://github.com/GITHUB_OWNER/sensor-service.git
+      local_path: ../../sensor-service
+      dockerfile: Dockerfile
+  sensor-3:
+    mode: CPU
+    minimum_hw_req:
+      cpu: 3400000000
+      ram: 2
+    behaviour:
+      requests:
+        number_request: 100
+        maximum_request_size: 45833
+      execution_time: 18
+      availability: 24
+      reliability: 0.21
+      instances: 1
+      mandatory: true
+      cost: 0.11
+      response_time_ms: 200
+    source:
+      repository: https://github.com/GITHUB_OWNER/sensor-service.git
+      local_path: ../../sensor-service
+      dockerfile: Dockerfile

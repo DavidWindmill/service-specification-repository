@@ -1,0 +1,99 @@
+openapi: 3.0.3
+info:
+  title: Gestor de monitores de aplicaciones
+  version: 2.0.0
+paths:
+  /health:
+    get:
+      responses:
+        '200':
+          description: Estado del gestor y backend de despliegue
+  /metrics:
+    get:
+      responses:
+        '200':
+          description: Métricas del gestor de monitores
+  /applications:
+    get:
+      responses:
+        '200':
+          description: Lista las aplicaciones registradas y sus monitores
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [config]
+              properties:
+                application_id:
+                  type: string
+                start:
+                  type: boolean
+                  default: true
+                config:
+                  type: object
+                  additionalProperties: true
+      responses:
+        '201':
+          description: Aplicación registrada
+        '409':
+          description: La aplicación ya estaba registrada
+  /applications/{application_id}/status:
+    parameters:
+      - in: path
+        name: application_id
+        required: true
+        schema:
+          type: string
+    get:
+      responses:
+        '200':
+          description: Estado del monitor de la aplicación
+        '404':
+          description: Aplicación no registrada
+  /applications/{application_id}/check:
+    parameters:
+      - in: path
+        name: application_id
+        required: true
+        schema:
+          type: string
+    post:
+      responses:
+        '200':
+          description: Ejecuta una comprobación manual de la aplicación
+  /applications/{application_id}/start:
+    parameters:
+      - in: path
+        name: application_id
+        required: true
+        schema:
+          type: string
+    post:
+      responses:
+        '200':
+          description: Inicia el ciclo periódico del monitor
+  /applications/{application_id}/stop:
+    parameters:
+      - in: path
+        name: application_id
+        required: true
+        schema:
+          type: string
+    post:
+      responses:
+        '200':
+          description: Detiene el ciclo periódico del monitor
+  /applications/{application_id}:
+    parameters:
+      - in: path
+        name: application_id
+        required: true
+        schema:
+          type: string
+    delete:
+      responses:
+        '204':
+          description: Aplicación eliminada del gestor
